@@ -28,9 +28,36 @@ kết luận inferred_scale / inferred_order và vì sao.
 
 ## 3. Token-Budget Sweep
 
-TODO: bảng token_sweep.csv; nhận xét max_pixels → visual_tokens / latency / memory.
-**Sweet spot** = max_pixels thấp nhất mà box hư hại còn sống (IoU ≥ 0.5). Đây là cấu hình nhóm khuyến nghị.
-Main và stress không gửi max_pixels, nên các prediction đó chạy ở mặc định của notebook (401408).
+Ảnh `sweep_damage` (547×365 px ≈ 199.655 px, thùng carton bẹp/rách), cùng một prompt grounding
+(`prompt_sha256` giống nhau ở cả 5 trace), gửi 5 mức `max_pixels` tăng gấp đôi. Vì ảnh gốc chỉ ~0,2 MP và server có
+`DEFAULT_MIN_PIXELS = 200704`, các mức mặc định 401408/802816 sẽ cho cùng một kích thước xử lý nên nhóm chọn dải
+**12544 → 200704** (`run_lab.py sweep --levels 12544 25088 50176 100352 200704`) để mỗi mức thực sự khác nhau.
+
+| max_pixels | Ảnh sau resize (server) | visual_tokens | latency_ms | peak_memory_mb | pred_box_norm1000 | IoU | box_survived | trace_id |
+|---:|---|---:|---:|---:|---|---:|---|---|
+| 12544 | 128×64 | 8 | 5168.4 | 2852.8 | [102, 125, 609, 997] | 0.8024 | True | 9f1bcc690bba4351 |
+| 25088 | 192×128 | 24 | 3098.7 | 2856.8 | [52, 104, 559, 954] | 0.8042 | True | c4369231b2b54bc5 |
+| 50176 | 256×160 | 40 | 3794.3 | 2861.6 | [52, 156, 550, 954] | 0.8378 | True | 28bec07385d0448e |
+| 100352 | 384×256 | 96 | 3253.2 | 2877.5 | [57, 190, 599, 957] | 0.9337 | True | 17267a07d7774696 |
+| 200704 | 576×384 | 216 | 3211.9 | 2912.1 | [59, 177, 597, 948] | 0.9584 | True | 470fac09fd6f4b0c |
+
+Gold box: `[64, 178, 603, 932]`.
+
+**Nhận xét.**
+- *Visual tokens* tăng gần tuyến tính theo số pixel sau resize (mỗi token = 1 ô 32×32 px sau khi gộp 2×2 patch 16 px):
+  8 → 24 → 40 → 96 → 216. Ở 200704 ảnh bị kéo nhẹ lên 576×384 vì server làm tròn mỗi cạnh lên bội số 32 và có ngưỡng min_pixels.
+- *Latency* gần như không đổi (~3,1–3,8 s), vì thời gian chủ yếu nằm ở bước sinh 40 token văn bản (`completion_tokens = 40` ở mọi mức), còn
+  phần encode ảnh với ≤ 216 visual token rất nhỏ trên T4. Mức 12544 chậm hơn (5,2 s) vì là request đầu tiên sau khi khởi động lại server
+  (warm-up), không phải do ít token hơn.
+- *Peak memory* chỉ tăng ~59 MB (2852,8 → 2912,1 MB): với ảnh nhỏ, bộ nhớ bị chi phối bởi trọng số 4-bit (~2,8 GB), không phải ảnh.
+- *IoU* tăng đơn điệu 0,80 → 0,96: thêm pixel giúp box ôm sát mép thùng hơn (mức 12544 khoanh lố xuống đáy ảnh, ymax = 997),
+  nhưng ngay cả 8 visual token vẫn đủ để định vị đúng vùng hư hại vì vùng này rất lớn (gold box chiếm ~41 % ảnh).
+
+**Sweet spot = 12544** (max_pixels thấp nhất trong dải đã đo mà box vẫn sống, IoU = 0,80 ≥ 0,5; `find_sweet_spot` trả 12544).
+Đây là mức thấp nhất nhóm đã thử nên sweet spot thật có thể còn thấp hơn; nhóm không ngoại suy ra ngoài dải đo.
+Hạn chế: vùng hư hại của ảnh này to, nên kết luận chỉ áp dụng cho bằng chứng kích thước lớn. Với bằng chứng nhỏ như chữ ký hay
+tổng tiền viết tay, nhóm khuyến nghị giữ ≥ 100352 (IoU > 0,9 ở ảnh này) để còn dư địa. Sweet spot chỉ là cấu hình khuyến nghị:
+main và stress không gửi `max_pixels`, nên các prediction đó chạy ở mặc định của notebook (401408).
 
 ## 4. Region IoU & Decision Accuracy
 
