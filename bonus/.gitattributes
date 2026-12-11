@@ -1,0 +1,5 @@
+# Preserve evidence bytes and manifest hashes across Windows/Linux checkouts.
+*.json -text
+*.jsonl -text
+*.md -text
+.gitattributes -text

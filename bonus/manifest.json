@@ -1,5 +1,10 @@
 [
   {
+    "file": "bonus/.gitattributes",
+    "sha256": "a03836a2ee72cea2d9dc82278f7ed49b40d754279643664c6bdf5b99ac9ea136",
+    "bytes": 137
+  },
+  {
     "file": "bonus/blur/dmg_01_blur0.png",
     "sha256": "b39c06eaabc8ba690f64ada5e6c3f472526303647468d73c0f11730703454c26",
     "bytes": 1388013
