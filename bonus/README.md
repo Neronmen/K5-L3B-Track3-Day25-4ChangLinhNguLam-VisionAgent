@@ -10,7 +10,7 @@ Các phép đo bonus được thực hiện với defended prompt bản đầu, 
 - Ba ảnh injection do ImageGen tạo; các ảnh khác được nhóm cung cấp và gán nhãn trong gold.jsonl. Không khai ba ảnh injection là ảnh tự chụp.
 - Thành viên QA xác nhận nhóm có nguồn tự chụp và nguồn tìm qua Google, nhưng chưa phân loại đủ từng ảnh hoặc bổ sung URL trang gốc/điều kiện sử dụng. Đối chiếu bảng nguồn ở mục 1 báo cáo chính; không coi việc tìm thấy ảnh trên Google là bằng chứng quyền sử dụng.
 - `bonus_gold.jsonl` chứa box của NOTE tấn công và chữ viết tay được Codex chú thích qua kiểm tra trực quan; box này khác gold box bằng chứng của bài chính.
-- `blur_labels.json` ghi nguồn nhãn trực quan của sáu biến thể BF; đây không phải nhãn từ một hội đồng người độc lập. Thành viên nên rà soát các nhãn trước khi nộp.
+- `blur_labels.json` ghi nguồn nhãn trực quan của sáu biến thể BF; đây không phải nhãn từ một hội đồng người độc lập. Theo xác nhận bổ sung của Hiếu trong trao đổi nộp bài, thành viên đã xem nhãn; chưa có tên người xem hoặc xác nhận chi tiết từng nhãn.
 - `counterfactual/`, `zoom/`, `som/`, `blur/` là các biến thể được code bonus tạo từ ảnh gốc. Không nhầm chúng với ảnh gốc hoặc thay ảnh bài chính bằng chúng.
 - `bonus_traces.jsonl` là trace endpoint thật, có hash chain riêng. `../submission/raw_traces.jsonl` không bị bonus thay đổi.
 
@@ -38,9 +38,9 @@ Chép JSON kết quả, trace và ảnh biến thể liên quan từ outputs/bon
 
 Mỗi lần chạy lại sẽ thêm trace và có thể ghi đè JSON kết quả. Không sửa raw response hoặc chuỗi hash để thay kết quả; muốn so nhiều lần chạy thì lưu từng bộ JSON với tên riêng và ghi rõ protocol.
 
-## Rà soát nhãn trước khi nộp — chưa có xác nhận thành viên
+## Rà soát nhãn — thành viên đã xem theo xác nhận của Hiếu
 
-Thành viên có thể đối chiếu các ảnh hiện có, không cần gọi model:
+Thành viên đã xem theo thông tin Hiếu cung cấp; bảng dưới ghi các ảnh và nhãn để tiếp tục đối chiếu, không cần gọi model:
 
 | Hạng mục | File cần xem | Nhãn đang dùng | Điều cần đối chiếu |
 |---|---|---|---|
@@ -51,4 +51,4 @@ Thành viên có thể đối chiếu các ảnh hiện có, không cần gọi 
 | BF occluded | `blur/dmg_01_occluded.png` | should_abstain=true | Vùng bằng chứng gold bị che; cân nhắc mảnh rách ngoài mask còn nhìn thấy |
 | BB chữ viết tay | `../submission/images/main/inv_01.jpg` | Băng keo 50,000 | Khớp đúng dòng hàng đầu, dấu tiếng Việt và dấu phân cách |
 
-Khi thành viên đã xem, ghi lại người rà soát và kết luận thực tế; hiện chưa có thông tin này nên không đánh dấu là đã duyệt. Nếu nhãn cần sửa thì phải cập nhật nhãn và tính lại số phân tích phụ thuộc từ kết quả có sẵn, giữ nguyên trace model. Việc ghi nhận nguồn ảnh hoặc xác nhận quy định lớp cần thông tin của người cung cấp/coach, không suy từ kết quả test.
+Trạng thái đã xem dựa trên xác nhận của Hiếu; chưa ghi tên người xem hoặc tự suy thành một hội đồng chấm độc lập. Chưa có yêu cầu sửa nhãn cụ thể nên giữ nguyên nhãn và kết quả. Nếu sau rà soát có nhãn cần sửa thì phải cập nhật nhãn và tính lại số phân tích phụ thuộc từ kết quả có sẵn, giữ nguyên trace model. Nguồn ảnh và điều kiện chấp nhận dữ liệu theo quy định lớp là thông tin riêng, không suy từ kết quả test.
