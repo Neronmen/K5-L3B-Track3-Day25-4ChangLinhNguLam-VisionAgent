@@ -29,9 +29,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## PhamNguyenKhoa-2A202603795
 
 - Vai trò: Infra & Sweep Lead (trưởng nhóm)
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Phần đã làm (file / commit): Host Qwen3-VL-4B (4-bit NF4) trên Colab T4, mở endpoint OpenAI-compatible qua ngrok và chia sẻ URL/key cho nhóm; sửa notebook để reload uvicorn và tunnel tới 127.0.0.1 khi endpoint không trả lời (`721b3af`). Triển khai `sweep.find_sweet_spot` và `overlay.py` (`norm1000_to_pixels`, `draw_overlay`) (`fbf1865`). Chuẩn bị ảnh probe + sweep. Chạy token-budget sweep 5 mức 12544 → 200704, sweet spot 12544 (`f6d83c3`). Điền `group_info.json`, bảng thành viên TEAM.md và mục 0 report (`033ecbd`); viết mục 3 report (`4f3db92`). Bonus BF `laplacian_variance`, B4 `risk_coverage`, BC `routing_table` (`7366f68`).
+- Điều đã hiểu được: Visual tokens tăng gần tuyến tính theo số pixel sau resize (8 → 216), nhưng latency gần như không đổi vì thời gian chủ yếu nằm ở bước sinh token; peak memory bị chi phối bởi trọng số 4-bit. Ảnh sweep nhỏ (~0.2 MP) và min_pixels của server khiến các mức cao cho cùng kích thước xử lý, nên phải chọn dải mức thấp hơn.
+- Khó khăn và cách xử lý: Endpoint ngrok không trả lời và URL đổi mỗi khi chạy lại notebook, nên sửa notebook rồi gửi lại URL cho nhóm. Các mức 401408/802816 không khác biệt trên ảnh nhỏ, nên đổi dải `--levels` xuống 12544–200704.
 
 ## NguyenNgocNinh-2A202603774
 
