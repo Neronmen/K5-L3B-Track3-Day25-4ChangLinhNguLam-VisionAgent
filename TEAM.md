@@ -43,9 +43,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## NguyenTrongLam-2A202603817
 
 - Vai trò: Core Pipeline Lead
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Phần đã làm (file / commit): Sử dụng Claude Code hỗ trợ triển khai `geometry.box_errors` (kiểm tra đủ 4 số, không bool/NaN, 0 ≤ xmin < xmax ≤ 1000, diện tích trong (0.002, 0.90)) và `pipeline.enforce_consistency` (chuẩn hoá decision/reason, ép ABSTAIN + MISSING_EVIDENCE khi decision hoặc box không hợp lệ, ghi `consistency_fix`, làm tròn box rồi kiểm tra lại) (`18971cb`). Chuẩn bị 3 ảnh abstention: làm mờ nặng ảnh lon móp (BLURRY), che kín khối tổng tiền và làm mờ địa chỉ/SĐT trên hoá đơn (OCCLUDED), ảnh chai nước không phải thùng hàng (MISSING_EVIDENCE), xoá EXIF rồi bàn giao Người 2 gán nhãn. Chạy `main` và `overlays` qua endpoint Qwen3-VL của nhóm (`ab4e06f`). Viết mục 4 và 7 (`4dca66e`), hỗ trợ viết mục 1 và 2 (`fd18c45`) của `submission/report.md`.
+- Điều đã hiểu được: Kiểm tra nhất quán không chỉ báo lỗi mà còn sửa đầu ra về schema an toàn: box khoanh gần cả ảnh (dmg_01, diện tích 0.997) không phải bằng chứng nên bị ép ABSTAIN dù decision của model đúng. Decision đúng chưa đủ: pod_01 APPROVE đúng nhưng box khoanh cả thùng thay vì phiếu có chữ ký (IoU 0.23), đây là lỗi nguy hiểm nhất vì nhìn như đúng. Toạ độ Qwen3-VL là norm1000 xyxy nên converter phải khớp probe. Với N=3, Wilson CI rất rộng nên kết quả chỉ minh hoạ.
+- Khó khăn và cách xử lý: Một số ảnh nguồn ban đầu là ảnh mạng có watermark nên phải thay bằng ảnh khác, vì luật cấm ảnh có bản quyền. URL ngrok đổi sau khi Colab chạy lại (ERR_NGROK_3200), nên dừng lại xin URL mới thay vì chạy để tránh ghi trace lỗi; giữ key ngoài repo. Chạy model theo đúng lượt để không làm gãy hash chain của `raw_traces.jsonl`. Không chạy lại main để chọn kết quả đẹp mà báo cáo trung thực ca dmg_01 bị ép abstain.
 
 ## VuXuanHieu-2A202603860
 
