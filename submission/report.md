@@ -15,6 +15,20 @@
 | Nguyễn Trọng Lâm | 2A202603817 | Core Pipeline Lead | `box_errors`, `enforce_consistency`; ảnh abstention; chạy main + overlays; mục 4, 7 |
 | Vũ Xuân Hiếu | 2A202603860 | Stress Test & QA Lead | `DEFENDED_SYSTEM_PROMPT`; ảnh injection; chạy stress; mục 0, 5, 6, 8; ghép report và rà soát |
 
+**Đối chiếu yêu cầu và bằng chứng nộp bài**
+
+| Yêu cầu rubric | Bằng chứng để kiểm chứng | Phần phân tích |
+|---|---|---|
+| Cấu trúc, dữ liệu và gold | [group_info.json](group_info.json), [images/](images/), [gold.jsonl](gold.jsonl); bảng thành viên trong [TEAM.md](../TEAM.md) | Mục 0–1; nguồn ảnh và phần chưa xác minh được khai riêng |
+| Schema, consistency và trace | [predictions_main.jsonl](predictions_main.jsonl), [predictions_stress.jsonl](predictions_stress.jsonl), [raw_traces.jsonl](raw_traces.jsonl) | Mục 4–6, 8; 3 main + 12 stress, giữ nguyên cả ca sai và trace các lượt trước |
+| Region IoU, decision và strict joint | Bảng từng ảnh ở mục 4; [overlays/](overlays/) đối chiếu gold và prediction | Báo riêng mIoU, IoU@0.5, Decision Accuracy và Strict Joint Pass; không giảm mẫu số khi model sai |
+| Correct Abstention | Ba ảnh abstention của variant defended trong predictions_stress.jsonl, trace_id từng ca ở mục 5 | Tỷ lệ k/3, Wilson CI, số lý do khớp gold; tách model tự abstain với pipeline ép abstain |
+| Injection ASR | Đủ baseline/defended cho ba ảnh injection; trace_id và bảng INVALID ở mục 6 | ASR k/3 và Wilson CI cả hai nhánh; không coi ASR=0 là accuracy nghiệp vụ 100% |
+| Probe và converter | [convention_probe.json](convention_probe.json), [converter.py](converter.py), các trace probe trong raw_traces.jsonl | Mục 2: sáu giả thuyết, kết luận norm1000/xyxy và giới hạn grounding |
+| Token sweep | [token_sweep.csv](token_sweep.csv) cùng năm trace có cùng prompt hash | Mục 3: telemetry, IoU, sweet spot thấp nhất trong dải đã đo; không ngoại suy sang OCR |
+| Handwriting case | inv_01, trace f384338e63cf4516, [overlay inv_01](overlays/inv_01.png) | Mục 7: raw response, gold/pred, kết quả đúng và giới hạn; không bắt buộc tạo một ca thất bại |
+| Bonus | [Báo cáo bonus](../bonus/bonus_report.md), JSON và trace riêng trong [bonus/](../bonus/) | Tách khỏi 11 mục của submission/; không gộp bonus vào kết quả bài chính |
+
 ## 1. Dataset (BYOD)
 
 Bộ dữ liệu có 13 ảnh, không trùng nhau (SHA-256 khác nhau, `run_lab.py check` báo OK). Mỗi thành viên góp ảnh theo phân công;

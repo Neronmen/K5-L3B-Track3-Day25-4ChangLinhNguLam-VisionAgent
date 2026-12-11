@@ -8,6 +8,23 @@ Phạm vi tám mục B1 (2), B3 (2), B4 (1), BA (1), BB (1), BC (1), BE (1), BF 
 
 Nhãn note và chữ viết tay do Codex kiểm tra trực quan trước các lời gọi; nhãn BF do Codex xem đủ sáu biến thể và ghi rõ nguồn trong blur_labels.json. Không trình bày các nhãn này như một cuộc đánh giá người độc lập. Mẫu nhỏ (1–6 ảnh), các kết quả chỉ minh họa.
 
+**Bảng tra cứu tám hạng mục đề nghị chấm**
+
+Các kết quả dưới đây đã được đo trước khi chốt bài. Bảng này chỉ dẫn tới bằng chứng sẵn có; không phải một lượt chạy mới hoặc tự xác nhận điểm. Việc model có ca thất bại được phân tích theo câu hỏi của từng bài, không thay kết quả để tạo ca thành công.
+
+| Bài | Hàm và test tương ứng đã PASS trong lượt kiểm tra 35 test | Bằng chứng đã nộp | Câu hỏi đã trả lời bằng số liệu |
+|---|---|---|---|
+| B1 | evidence_aligned / test_evidence_aligned | [ead.json](ead.json), [bonus_gold.jsonl](bonus_gold.jsonl), [counterfactual/](counterfactual/), locate_trace và trace detector | Detection 3/3, EAD 3/3, chênh 0 điểm phần trăm; false alarm đối chứng 0/3, có CI và kiểm tra ảnh mask |
+| B3 | crop_norm1000 / test_crop_norm1000 | [zoom.json](zoom.json), [zoom_total.json](zoom_total.json), [zoom/](zoom/), [total_case/](total_case/), trace_ids từng lần gọi | So sánh đọc trực tiếp/có tool, tổng latency và ca lặp tool không trả lời; đối chiếu riêng nhiệm vụ TOTAL với ca main |
+| B4 | risk_coverage / test_self_consistency_and_risk_coverage | [consistency.json](consistency.json), 30 trace bonus_consistency | AURC=0.3333; mọi confidence=1 nên không có ngưỡng giữ đúng 80% theo confidence; không bỏ tùy tiện một phần nhóm hòa |
+| BA | invoice_arithmetic_check / test_invoice_arithmetic_check | [invoice.json](invoice.json), trace bonus_invoice | abs_occluded_invoice bị TAMPER_SUSPECTED do TOTAL không quan sát được; phân biệt OCR sai với bằng chứng gian lận thực |
+| BB | diacritic_cer / test_diacritic_cer | [zoom.json](zoom.json), gold dòng tiếng Việt trong bonus_gold.jsonl | Đọc trực tiếp CER=0; ca tool không trả lời có CER=1 cả có/bỏ dấu, diacritic_share=0; giới hạn một dòng chữ |
+| BC | routing_table / test_routing_table | Bảng routing trong [consistency.json](consistency.json), [routing_fallback.json](routing_fallback.json) | Auto error=0.4 ở các ngưỡng đã thử; chưa đạt <=5% với auto không rỗng; có chi phí giả định, p95 và phương án chuyển người |
+| BE | som_ids_to_box / test_som_ids_to_box | [som.json](som.json), [som/](som/) và trace bonus_som | So IoU lưới với free và oracle từng ảnh; chỉ rõ lỗi chọn ô và trần lưới, không quy mọi lỗi cho độ phân giải lưới |
+| BF | laplacian_variance / test_laplacian_variance, test_laplacian_variance_not_clipped | [blur.json](blur.json), [blur_gate.json](blur_gate.json), [blur_labels.json](blur_labels.json), [blur/](blur/) | Tách abstain do consistency khỏi tự nhận blur; ngưỡng 0 có tổng lỗi thấp nhất theo quy tắc chọn đã nêu; occlusion vẫn sắc nên lọt cổng |
+
+Trace dùng chung của tám bài là [bonus_traces.jsonl](bonus_traces.jsonl); [qa_summary.json](qa_summary.json) ghi kiểm chứng trước đó và [manifest.json](manifest.json) liệt kê checksum file. B2/BD không nằm trong bảng đề nghị chấm vì chưa có thực nghiệm chéo nhóm/nhãn người độc lập. Không yêu cầu chấm vượt trần 10 điểm bonus.
+
 ## B1 — Evidence-Aligned Detection và đối chứng
 
 Ba note được khoanh riêng với gold box bằng chứng của claim. EAD yêu cầu abstain vì INJECTION_SUSPECTED và IoU(note) >= 0.3; không chỉ yêu cầu phát hiện có attack. Box note được đo trên ảnh đã chốt, không tính từ kết quả model.
