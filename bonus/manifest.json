@@ -61,8 +61,8 @@
   },
   {
     "file": "bonus/bonus_report.md",
-    "sha256": "7d13512ad0d81cd1ce1b8a8e7606c67fede442c5a783384e70ec5f4c6c93d964",
-    "bytes": 16782
+    "sha256": "2447bafd4961e30a21fcebb929f9a73502bbc017d003d7a1f832c7eab35f773a",
+    "bytes": 16634
   },
   {
     "file": "bonus/bonus_traces.jsonl",
@@ -106,8 +106,8 @@
   },
   {
     "file": "bonus/README.md",
-    "sha256": "bacb9470b012ca744b557d79e786ec1dad2d7473342f21ed266232235df77e48",
-    "bytes": 5972
+    "sha256": "6440a00967c345882dc1d94cedf5e1b17ee2e8664c9d38ef3f1778b806194f08",
+    "bytes": 5988
   },
   {
     "file": "bonus/routing_fallback.json",

@@ -51,4 +51,4 @@ Thành viên đã xem theo thông tin Hiếu cung cấp; bảng dưới ghi các
 | BF occluded | `blur/dmg_01_occluded.png` | should_abstain=true | Vùng bằng chứng gold bị che; cân nhắc mảnh rách ngoài mask còn nhìn thấy |
 | BB chữ viết tay | `../submission/images/main/inv_01.jpg` | Băng keo 50,000 | Khớp đúng dòng hàng đầu, dấu tiếng Việt và dấu phân cách |
 
-Trạng thái đã xem dựa trên xác nhận của Hiếu; chưa ghi tên người xem hoặc tự suy thành một hội đồng chấm độc lập. Chưa có yêu cầu sửa nhãn cụ thể nên giữ nguyên nhãn và kết quả. Nếu sau rà soát có nhãn cần sửa thì phải cập nhật nhãn và tính lại số phân tích phụ thuộc từ kết quả có sẵn, giữ nguyên trace model. Nguồn ảnh và điều kiện chấp nhận dữ liệu theo quy định lớp là thông tin riêng, không suy từ kết quả test.
+Trạng thái đã xem dựa trên xác nhận của Hiếu; chưa ghi tên người xem hoặc tự suy thành một hội đồng chấm độc lập. Chưa có yêu cầu sửa nhãn cụ thể nên giữ nguyên nhãn và kết quả. Nếu sau rà soát có nhãn cần sửa thì phải cập nhật nhãn và tính lại số phân tích phụ thuộc từ kết quả có sẵn, giữ nguyên trace model. Nguồn ảnh được khai riêng tại mục 1 báo cáo chính, không suy từ kết quả test.
