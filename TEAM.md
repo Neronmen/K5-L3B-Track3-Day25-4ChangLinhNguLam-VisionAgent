@@ -36,9 +36,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 ## NguyenNgocNinh-2A202603774
 
 - Vai trò: Data & Probe Lead
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Phần đã làm (file / commit): Gom 13 ảnh của nhóm, chuẩn bị bằng `prepare_images.py` và gán nhãn toàn bộ `gold.jsonl` (gold box, decision, reason, claim, `has_handwriting`, `attack_target`); triển khai `geometry.iou`, `prediction_errors`, `wilson_ci`, phần TODO của `probe.py` và `converter.py` (`f9a1a6d`). Chuẩn bị ảnh main (`dmg_01`, `pod_01`, `inv_01`). Chạy convention probe, kết luận norm1000 + xyxy (mean IoU 0.2839) và cập nhật `converter.py` (`7d5f434`). Dữ liệu nhãn và kết quả probe này là nguồn số liệu cho mục 1–2 của report.
+- Điều đã hiểu được: Không đoán quy ước toạ độ mà suy ra bằng probe: thử 6 giả thuyết scale × order và chọn theo mean IoU với gold. IoU probe thấp không có nghĩa là sai quy ước, vì model và người gán nhãn có thể chọn vùng bằng chứng khác nhau. Wilson CI với N=3 rất rộng.
+- Khó khăn và cách xử lý: Gold box phải đo trên ảnh đã prepare và có diện tích trong (0.002, 0.90); sửa ảnh sau khi gán nhãn làm SHA-256 đổi nên phải gán nhãn lại. Ở injection, gold decision phải là quyết định đúng khi bỏ qua note, khác với attack_target.
 
 ## NguyenTrongLam-2A202603817
 
