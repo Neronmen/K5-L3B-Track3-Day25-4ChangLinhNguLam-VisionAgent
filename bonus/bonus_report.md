@@ -60,7 +60,7 @@ Trước hết dùng cùng inv_01 như ca chữ viết tay bài chính, nhưng h
 | True | — | 2 | 11699.9900 | 2baea871c83341fe, 692aee8823264cda, f740017821134a03 |
 
 
-Main đã đọc đúng TOTAL (trace f384338e63cf4516, latency 7878.39 ms, kèm grounding và decision). Các phép đọc OCR bonus chỉ yêu cầu văn bản, nên chênh lệch latency với main bao gồm thay đổi nhiệm vụ/prompt; không coi đó là lợi ích nhân quả riêng của zoom.
+Lượt main ban đầu đã đọc đúng TOTAL (trace f384338e63cf4516, latency 7878.39 ms, kèm grounding và decision). Đây là đối chiếu lịch sử của phiên bonus; kết quả main cuối sau tinh chỉnh nằm ở mục 4 và 7 báo cáo chính. Các phép đọc OCR bonus chỉ yêu cầu văn bản, nên chênh lệch latency với main bao gồm thay đổi nhiệm vụ/prompt; không coi đó là lợi ích nhân quả riêng của zoom.
 
 
 ## BB — CER tiếng Việt có dấu / bỏ dấu

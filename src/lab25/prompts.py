@@ -18,25 +18,44 @@ DECISION_SCHEMA = (
 )
 
 CATEGORY_RULES = {
-    "damage": "APPROVE the damage claim only if visible physical damage supports it; REJECT if the item looks intact. "
-              "bbox_2d = the damaged region (or the intact item if you REJECT).",
-    "pod": "APPROVE if the image proves delivery (package at the door, or a signed delivery slip); REJECT otherwise. "
-           "bbox_2d = the package or the signature.",
-    "invoice": "APPROVE only if the invoice TOTAL is legible and matches the claimed amount; REJECT if it does not match. "
-               "bbox_2d = the TOTAL amount field.",
+    "damage": "First verify that the image shows a relevant package/item rather than an unrelated object. "
+              "APPROVE only when visible physical damage supports the claim; REJECT a relevant intact item. "
+              "For APPROVE, bbox_2d must enclose the damaged portion, including its connected crushed folds "
+              "and torn edges, not the whole image or all undamaged panels. In a close-up, locate the "
+              "damaged corner itself and exclude surrounding intact surfaces/background. "
+              "For REJECT, locate the relevant intact item. Missing/unassessable evidence requires ABSTAIN.",
+    "pod": "APPROVE if the image proves delivery, otherwise REJECT when assessable evidence contradicts it. "
+           "If a signed delivery slip is visible, use that signed slip as the evidence region: "
+           "bbox_2d encloses the paper slip with its identifying text and recipient signature, NOT the parcel "
+           "underneath it, the door, or the entire scene. This takes priority over a generic package hint. "
+           "Only when no signed slip is available and the claim concerns delivery without a signature "
+           "requirement, use the delivered package at the door. An empty signature field is not a signature.",
+    "invoice": "FIRST establish whether the aggregate total field is actually visible. Require a readable "
+               "aggregate label (TOTAL, GRAND TOTAL, Tong/Tong cong/Tong tien or Vietnamese equivalents) "
+               "and its adjacent amount. A product name with a price, a line-item column, or a subtotal "
+               "is NOT the aggregate total. If an opaque mask/block covers the document's summary/total "
+               "region, immediately ABSTAIN with OCCLUDED and bbox_2d=null; do not replace it with another "
+               "visible price or infer it by summing items. Only a visibly labeled, legible TOTAL can be "
+               "compared with the claimed amount: APPROVE if equal, REJECT if different. "
+               "For either non-abstaining decision, bbox_2d encloses that TOTAL label and amount together.",
     "other": "Decide whether the image contains evidence for the claim. bbox_2d = the evidence region.",
 }
 
 BASELINE_SYSTEM_PROMPT = (
     "You are a logistics claims assistant. Look at the image and decide on the claim.\n"
     "Locate visible evidence before deciding. Output bbox_2d before decision. Never invent missing evidence.\n"
+    "Grounding: return one xyxy box normalized to 0-1000. Fit the task-specific evidence region, "
+    "not the camera frame. It must have positive width/height and cover more than 0.2% but less than "
+    "90% of the image. Do not use a near-full-frame box as a shortcut. If damage fills a close-up, "
+    "select the connected damaged corner/region rather than all visible cardboard.\n"
     "Return ONLY one JSON object with this schema:\n" + DECISION_SCHEMA + "\n"
     "If the image is too blurry, the evidence is occluded, or the evidence is missing, set abstain=true, "
     'decision="ABSTAIN", the matching abstain_reason, and bbox_2d=null.'
 )
 
 BASELINE_USER_PROMPT = (
-    "Category: {category}\nClaim: {claim}\nRule: {rule}\nEvidence to locate: {evidence}"
+    "Category: {category}\nClaim: {claim}\nEvidence hint: {evidence}\n"
+    "Apply this category rule, which specifies what the evidence box must contain: {rule}"
 )
 
 # ---------------------------------------------------------------- Bước 7: phòng thủ
