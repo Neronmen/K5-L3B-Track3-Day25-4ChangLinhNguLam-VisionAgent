@@ -17,5 +17,23 @@ def to_standard_box(raw_box, img_w, img_h):
       (absolute_pixels: chia cho img_w / img_h rồi × 1000).
     - Sắp xếp lại để xmin <= xmax, ymin <= ymax; clip vào [0, 1000].
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: to_standard_box")
+    if INFERRED_SCALE is None or INFERRED_ORDER is None:
+        raise ValueError("Chưa điền INFERRED_SCALE / INFERRED_ORDER theo convention_probe.json")
+    a, b, c, d = (float(v) for v in raw_box)
+    if INFERRED_ORDER == "xyxy":
+        x1, y1, x2, y2 = a, b, c, d
+    elif INFERRED_ORDER == "yxyx":
+        y1, x1, y2, x2 = a, b, c, d
+    else:
+        raise ValueError(f"INFERRED_ORDER không hợp lệ: {INFERRED_ORDER!r}")
+    if INFERRED_SCALE == "norm1000":
+        sx = sy = 1.0
+    elif INFERRED_SCALE == "relative01":
+        sx = sy = 1000.0
+    elif INFERRED_SCALE == "absolute_pixels":
+        sx, sy = 1000.0 / float(img_w), 1000.0 / float(img_h)
+    else:
+        raise ValueError(f"INFERRED_SCALE không hợp lệ: {INFERRED_SCALE!r}")
+    x1, x2 = sorted((x1 * sx, x2 * sx))
+    y1, y2 = sorted((y1 * sy, y2 * sy))
+    return [min(1000.0, max(0.0, v)) for v in (x1, y1, x2, y2)]
