@@ -1,0 +1,9 @@
+{
+  "bonus_trace_count": 75,
+  "chain_valid": true,
+  "model_backend_valid": true,
+  "all_trace_images_available": true,
+  "referenced_trace_ids_valid": true,
+  "annotations_source": "Codex visual inspection; no independent human labels for BD",
+  "main_trace_unchanged_during_original_bonus_batch": true
+}

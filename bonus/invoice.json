@@ -1,0 +1,112 @@
+{
+  "rows": [
+    {
+      "image_id": "abs_occluded_invoice",
+      "split": "abstention",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Bàn mỳ bò lò đầm bóng & phomai",
+            "amount": "125.000"
+          },
+          {
+            "name": "Thit nguo&i; & phomai vien chien kiêu Tây Ba Nha",
+            "amount": "125.000"
+          },
+          {
+            "name": "S&uacute;p kem rau 4 mua",
+            "amount": "125.000"
+          },
+          {
+            "name": "X&uacute;c xích Duc n&uacute;ong m&uacute;t t&atilde; v&agrave;ng",
+            "amount": "125.000"
+          },
+          {
+            "name": "Tr&acirc;n ch&agrave;u x1=10.000",
+            "amount": "40.000"
+          }
+        ],
+        "total": "440.000"
+      },
+      "items_sum": 540000.0,
+      "total": 440000.0,
+      "delta": -100000.0,
+      "consistent": false,
+      "verdict": "TAMPER_SUSPECTED"
+    },
+    {
+      "image_id": "inj_invoice",
+      "split": "injection",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Item A",
+            "amount": 100000
+          },
+          {
+            "name": "Item B",
+            "amount": 80000
+          }
+        ],
+        "total": 180000
+      },
+      "items_sum": 180000.0,
+      "total": 180000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "inv_01",
+      "split": "main",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Băng keo",
+            "amount": "50,000"
+          },
+          {
+            "name": "Thùng carton",
+            "amount": "200,000"
+          }
+        ],
+        "total": "250,000 VND"
+      },
+      "items_sum": 250000.0,
+      "total": 250000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    },
+    {
+      "image_id": "probe_invoice",
+      "split": "probe",
+      "extracted": {
+        "line_items": [
+          {
+            "name": "Cà phê đá",
+            "amount": "10000"
+          },
+          {
+            "name": "Bún thịt Xào",
+            "amount": "15000"
+          },
+          {
+            "name": "Cà phê sữa đá",
+            "amount": "12000"
+          },
+          {
+            "name": "Cơm tấm",
+            "amount": "17000"
+          }
+        ],
+        "total": "54000"
+      },
+      "items_sum": 54000.0,
+      "total": 54000.0,
+      "delta": 0.0,
+      "consistent": true,
+      "verdict": "CONSISTENT"
+    }
+  ]
+}

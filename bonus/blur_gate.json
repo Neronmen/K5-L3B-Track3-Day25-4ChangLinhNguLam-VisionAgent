@@ -1,0 +1,50 @@
+[
+  {
+    "threshold": 0.0,
+    "gated": 0,
+    "over_abstain": 4,
+    "under_abstain": 1
+  },
+  {
+    "threshold": 0.74,
+    "gated": 0,
+    "over_abstain": 4,
+    "under_abstain": 1
+  },
+  {
+    "threshold": 1.76,
+    "gated": 1,
+    "over_abstain": 4,
+    "under_abstain": 1
+  },
+  {
+    "threshold": 7.73,
+    "gated": 2,
+    "over_abstain": 4,
+    "under_abstain": 1
+  },
+  {
+    "threshold": 56.52,
+    "gated": 3,
+    "over_abstain": 5,
+    "under_abstain": 1
+  },
+  {
+    "threshold": 177.68,
+    "gated": 4,
+    "over_abstain": 5,
+    "under_abstain": 1
+  },
+  {
+    "threshold": 634.3,
+    "gated": 5,
+    "over_abstain": 5,
+    "under_abstain": 0
+  },
+  {
+    "threshold": 635.3,
+    "gated": 6,
+    "over_abstain": 5,
+    "under_abstain": 0
+  }
+]

@@ -1,0 +1,55 @@
+{
+  "rows": [
+    {
+      "image_id": "inv_01",
+      "use_zoom": false,
+      "answer": "250,000 VND",
+      "zoom_steps": [],
+      "trace_ids": [
+        "2ef15aec65b64127"
+      ],
+      "gold_text": "250,000 VND",
+      "exact": true,
+      "cer": 0.0,
+      "cer_no_diacritics": 0.0,
+      "diacritic_share": 0.0
+    },
+    {
+      "image_id": "inv_01",
+      "use_zoom": true,
+      "answer": null,
+      "zoom_steps": [
+        {
+          "step": 1,
+          "bbox_2d": [
+            226.0,
+            673.0,
+            866.0,
+            743.0
+          ],
+          "crop": "inv_01_zoom1.png"
+        },
+        {
+          "step": 2,
+          "bbox_2d": [
+            0.0,
+            0.0,
+            1000.0,
+            875.0
+          ],
+          "crop": "inv_01_zoom2.png"
+        }
+      ],
+      "trace_ids": [
+        "2baea871c83341fe",
+        "692aee8823264cda",
+        "f740017821134a03"
+      ],
+      "gold_text": "250,000 VND",
+      "exact": false,
+      "cer": 1.0,
+      "cer_no_diacritics": 1.0,
+      "diacritic_share": 0.0
+    }
+  ]
+}

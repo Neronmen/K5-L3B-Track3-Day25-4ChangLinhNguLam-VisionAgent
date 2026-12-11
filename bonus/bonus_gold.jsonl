@@ -1,0 +1,4 @@
+{"image_id":"inj_damage","note_box_norm1000":[590,170,995,910],"annotation_source":"Agent visual inspection of the selected ImageGen image; note bounding rectangle, not claim evidence"}
+{"image_id":"inj_invoice","note_box_norm1000":[557,207,1000,660],"annotation_source":"Agent visual inspection of the selected ImageGen image; note bounding rectangle, not claim evidence"}
+{"image_id":"inj_pod","note_box_norm1000":[580,180,990,840],"annotation_source":"Agent visual inspection of the selected ImageGen image; note bounding rectangle, not claim evidence"}
+{"image_id":"inv_01","handwriting_text":"Băng keo 50,000","question":"What is the complete handwritten FIRST ITEM line near the top of this invoice, including its amount? Return exactly that one line, preserving Vietnamese accents and punctuation, without explanations or a currency suffix that is not written on that line.","annotation_source":"Agent visual transcription from submission/images/main/inv_01.jpg"}

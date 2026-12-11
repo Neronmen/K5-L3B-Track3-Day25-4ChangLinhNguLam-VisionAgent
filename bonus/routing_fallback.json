@@ -1,0 +1,12 @@
+[
+  {
+    "threshold": 1.0001,
+    "auto_rate": 0.0,
+    "auto_error_rate": null,
+    "human_items": 6,
+    "gpu_usd": 0.021677,
+    "human_usd": 1.2,
+    "total_usd": 1.221677,
+    "p95_latency_ms": 162779.4
+  }
+]

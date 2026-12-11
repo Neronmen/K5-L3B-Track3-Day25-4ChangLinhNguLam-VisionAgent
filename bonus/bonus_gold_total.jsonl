@@ -1,0 +1,1 @@
+{"image_id":"inv_01","handwriting_text":"250,000 VND","question":"What is the handwritten TOTAL amount at the bottom of this invoice? Return only the amount and currency exactly as written, without the TOTAL label or explanations.","annotation_source":"Codex visual transcription; supplemental comparison with main handwriting case"}

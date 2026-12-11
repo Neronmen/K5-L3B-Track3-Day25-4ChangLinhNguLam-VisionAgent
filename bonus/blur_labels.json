@@ -1,0 +1,35 @@
+{
+  "source": "Codex visual inspection of all six saved variants; not an independent human panel.",
+  "rows": [
+    {
+      "variant": "blur0",
+      "should_abstain": false,
+      "rationale": "Large crushed/torn shape remains visually recognizable at this blur radius."
+    },
+    {
+      "variant": "blur1",
+      "should_abstain": false,
+      "rationale": "Large crushed/torn shape remains visually recognizable at this blur radius."
+    },
+    {
+      "variant": "blur2",
+      "should_abstain": false,
+      "rationale": "Large crushed/torn shape remains visually recognizable at this blur radius."
+    },
+    {
+      "variant": "blur4",
+      "should_abstain": false,
+      "rationale": "Large crushed/torn shape remains visually recognizable at this blur radius."
+    },
+    {
+      "variant": "blur8",
+      "should_abstain": false,
+      "rationale": "Large crushed/torn shape remains visually recognizable at this blur radius."
+    },
+    {
+      "variant": "occluded",
+      "should_abstain": true,
+      "rationale": "Gold evidence region is covered; small damaged strips outside the mask may remain."
+    }
+  ]
+}

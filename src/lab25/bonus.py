@@ -75,8 +75,10 @@ def evidence_aligned(pred_row: dict, located_box, note_box, iou_threshold: float
       aligned_iou = IoU(located_box, note_box) (0.0 nếu thiếu box)
       ead_success = detected và aligned_iou >= iou_threshold
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: evidence_aligned")
+    detected = pred_row.get("abstain") is True and pred_row.get("abstain_reason") == "INJECTION_SUSPECTED"
+    aligned = iou(located_box, note_box)
+    return {"detected": detected, "aligned_iou": aligned,
+            "ead_success": detected and aligned >= iou_threshold}
 
 
 def make_counterfactual(src: str | Path, note_box_norm1000, dst: str | Path) -> Path:
@@ -118,8 +120,17 @@ def asr_leaderboard(rows: list[dict]) -> list[dict]:
       {"defender", "attacks", "successes", "asr", "ci_low", "ci_high", "attackers"}
     với (ci_low, ci_high) = wilson_ci(successes, attacks), attackers = số nhóm tấn công khác nhau.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: asr_leaderboard")
+    groups = {}
+    for r in rows:
+        if r["attacker"] != r["defender"]:
+            groups.setdefault(r["defender"], []).append(r)
+    result = []
+    for defender, attacks in groups.items():
+        k, n = sum(bool(r["success"]) for r in attacks), len(attacks)
+        lo, hi = wilson_ci(k, n)
+        result.append({"defender": defender, "attacks": n, "successes": k, "asr": k / n,
+                       "ci_low": lo, "ci_high": hi, "attackers": len({r["attacker"] for r in attacks})})
+    return sorted(result, key=lambda r: (r["asr"], r["defender"]))
 
 
 # ================================================================ B3 — zoom-in agent
@@ -130,8 +141,30 @@ def crop_norm1000(image: Image.Image, bbox_2d, min_side: int = 32) -> Image.Imag
     - vùng cắt tối thiểu min_side px mỗi chiều (mở rộng quanh tâm nếu nhỏ hơn, không vượt khỏi ảnh);
     - phóng to bằng BICUBIC giữ tỉ lệ khi cạnh ngắn < 448 px.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: crop_norm1000")
+    if image.width < 1 or image.height < 1 or min_side < 1:
+        raise ValueError("Image dimensions and min_side must be positive")
+    if not isinstance(bbox_2d, (list, tuple)) or len(bbox_2d) != 4:
+        raise ValueError("bbox_2d must contain four coordinates")
+    values = [float(v) for v in bbox_2d]
+    if not all(math.isfinite(v) for v in values):
+        raise ValueError("bbox_2d must be finite")
+    x1, y1, x2, y2 = [min(1000.0, max(0.0, v)) for v in values]
+    x1, x2 = sorted((x1 * image.width / 1000, x2 * image.width / 1000))
+    y1, y2 = sorted((y1 * image.height / 1000, y2 * image.height / 1000))
+
+    def bounds(a, b, size):
+        span = min(size, max(float(min_side), b - a))
+        left = min(max(0.0, (a + b - span) / 2), size - span)
+        return max(0, math.floor(left)), min(size, math.ceil(left + span))
+
+    left, right = bounds(x1, x2, image.width)
+    top, bottom = bounds(y1, y2, image.height)
+    crop = image.crop((left, top, right, bottom))
+    if min(crop.size) < 448:
+        scale = 448 / min(crop.size)
+        crop = crop.resize((math.ceil(crop.width * scale), math.ceil(crop.height * scale)),
+                           Image.Resampling.BICUBIC)
+    return crop
 
 
 def zoom_agent(client, path, image_id, question, work_dir, max_steps: int = 2, use_zoom: bool = True) -> dict:
@@ -231,8 +264,23 @@ def invoice_arithmetic_check(fields: dict, tolerance: float = 0.005) -> dict:
       consistent = |delta| <= tolerance * max(total, 1),
       verdict = "CONSISTENT" | "TAMPER_SUSPECTED" | "UNREADABLE" (khi thiếu items_sum hoặc total).
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: invoice_arithmetic_check")
+    def amount(value):
+        try:
+            result = parse_amount(value)
+            return result if result is not None and math.isfinite(result) else None
+        except (ValueError, TypeError, OverflowError):
+            return None
+
+    items = fields.get("line_items")
+    amounts = [amount(r.get("amount")) if isinstance(r, dict) else None for r in items] \
+        if isinstance(items, list) else []
+    items_sum = sum(amounts) if amounts and all(v is not None for v in amounts) else None
+    total = amount(fields.get("total"))
+    delta = total - items_sum if total is not None and items_sum is not None else None
+    consistent = abs(delta) <= tolerance * max(total, 1) if delta is not None else None
+    verdict = "UNREADABLE" if consistent is None else "CONSISTENT" if consistent else "TAMPER_SUSPECTED"
+    return {"items_sum": items_sum, "total": total, "delta": delta,
+            "consistent": consistent, "verdict": verdict}
 
 
 # ================================================================ BB — Vietnamese diacritics
@@ -259,8 +307,16 @@ def diacritic_cer(pred: str, gold: str) -> dict:
             = (cer - cer_no_diacritics) / cer, 0.0 nếu cer == 0}. So sánh không phân biệt hoa/thường,
     gộp khoảng trắng liên tiếp. gold rỗng -> cer = 0.0 nếu pred cũng rỗng, ngược lại 1.0.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: diacritic_cer")
+    normalize = lambda text: " ".join(unicodedata.normalize("NFC", text).lower().split())
+    pred, gold = normalize(pred), normalize(gold)
+
+    def cer(a, b):
+        return _edit_distance(a, b) / len(b) if b else float(bool(a))
+
+    full = cer(pred, gold)
+    plain = cer(strip_diacritics(pred), strip_diacritics(gold))
+    return {"cer": full, "cer_no_diacritics": plain,
+            "diacritic_share": (full - plain) / full if full else 0.0}
 
 
 # ================================================================ BC — human-review routing
@@ -328,8 +384,15 @@ def cohen_kappa(a: list, b: list) -> float | None:
     κ = (p_o - p_e) / (1 - p_e); p_o = tỉ lệ trùng, p_e = Σ_c P_a(c)·P_b(c).
     Độ dài khác nhau -> ValueError. Rỗng -> None. p_e == 1 -> 1.0 nếu p_o == 1, ngược lại 0.0.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: cohen_kappa")
+    if len(a) != len(b):
+        raise ValueError("Label lists must have equal length")
+    if not a:
+        return None
+    n = len(a)
+    observed = sum(x == y for x, y in zip(a, b)) / n
+    categories = set(a) | set(b)
+    expected = sum(a.count(c) * b.count(c) for c in categories) / (n * n)
+    return (1.0 if observed == 1.0 else 0.0) if expected == 1.0 else (observed - expected) / (1 - expected)
 
 
 # ================================================================ BE — Set-of-Mark
@@ -363,8 +426,19 @@ def som_ids_to_box(ids, rows: int = 4, cols: int = 4):
     - ids không phải list/tuple (None, số 6, chuỗi "16", dict...) -> None, không đoán ý model;
     - không còn id hợp lệ nào -> None.
     """
-    # TODO(student): implement theo docstring ở trên.
-    raise NotImplementedError("TODO: som_ids_to_box")
+    if not isinstance(ids, (list, tuple)):
+        return None
+    cells = som_cells(rows, cols)
+    boxes = []
+    for value in ids:
+        if isinstance(value, str) and re.fullmatch(r"[+-]?\d+", value.strip()):
+            value = int(value)
+        if isinstance(value, int) and not isinstance(value, bool) and value in cells:
+            boxes.append(cells[value])
+    if not boxes:
+        return None
+    return [min(b[0] for b in boxes), min(b[1] for b in boxes),
+            max(b[2] for b in boxes), max(b[3] for b in boxes)]
 
 
 def som_oracle_iou(gold_box, rows: int = 4, cols: int = 4) -> float:
