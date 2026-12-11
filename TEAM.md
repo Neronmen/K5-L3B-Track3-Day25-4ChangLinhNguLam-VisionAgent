@@ -49,7 +49,9 @@ Mỗi thành viên sao chép mục mẫu bên dưới, đổi tiêu đề thành
 
 ## VuXuanHieu-2A202603860
 
+> Bản nháp có Codex hỗ trợ; Hiếu cần đọc lại, xác nhận đóng góp và chỉ giữ những nội dung mình giải thích được trước khi nộp.
+
 - Vai trò: Stress Test & QA Lead
-- Phần đã làm (file / commit):
-- Điều đã hiểu được:
-- Khó khăn và cách xử lý:
+- Phần đã làm (file / commit): Dùng Codex hỗ trợ viết `DEFENDED_SYSTEM_PROMPT` (commit đầu `c335f5d`), tạo ba ảnh injection bằng ImageGen và bàn giao Người 2 gán nhãn; chạy stress trên endpoint thật, kiểm tra trace và tái dựng prediction; soạn mục 0, 5, 6, 8 của report. Bổ sung các hàm bonus B1/B2/B3/BA/BB/BD/BE, giữ phần B4/BC/BF Khoa đã viết, chạy và phân tích tám bonus B1/B3/B4/BA/BB/BC/BE/BF với trace riêng. Không khai kết quả thực nghiệm B2/BD khi thiếu dữ liệu chéo nhóm/nhãn người độc lập.
+- Điều đã hiểu được (dự thảo để xác nhận): Quyết định đúng chưa bảo đảm khoanh vùng bằng chứng đúng; ASR=0 trên ba ảnh không chứng minh hệ thống an toàn. Self-consistency đo đồng thuận, có thể đồng thuận 5/5 mà vẫn sai. Kiểm tra số học đúng vẫn có thể báo nhầm nếu VLM đọc sai TOTAL; zoom cần quản lý lượt tool và điều kiện dừng. Wilson CI với mẫu nhỏ rất rộng.
+- Khó khăn và cách xử lý (đối chiếu phiên làm việc): Endpoint ngrok cũ bị offline, chuyển sang URL/key mới do nhóm cung cấp; giữ key ngoài repo. Phân biệt lỗi model không nhận thiếu bằng chứng với pipeline ép abstain do box quá lớn. Giữ nguyên raw trace, ghi lại cả ca zoom lặp tool và dùng thí nghiệm có trace để đánh giá việc làm rõ prompt; không sửa box, nhãn hoặc kết quả để tăng điểm.
